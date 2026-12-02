@@ -87,8 +87,9 @@
   .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
   .nav-links{display:flex;gap:30px}
   .link{position:relative;text-decoration:none;padding:4px 0;display:inline-block}
-  .link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;
+  .link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;  /* leaving: the line runs out to the right */
     transition:transform var(--fx-slow) var(--ease-emph)}
+  .link:hover::after{transform-origin:left}  /* arriving: the line draws in from the left */
   .link:hover::after,.link.active::after{transform:scaleX(1);background:var(--link-green)}  /* links turn green on hover; the current page's link (and its underline) stays green */
   .link,.wordmark,.shop-link,.mobile-menu a{transition:color var(--fx-slow) var(--ease-fx)}
   .link:hover,.link.active,.wordmark:hover,.shop-link:hover,.mobile-menu a:hover,.mobile-menu a[aria-current="page"]{color:var(--link-green)}
