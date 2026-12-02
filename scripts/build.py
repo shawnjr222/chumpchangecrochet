@@ -27,12 +27,17 @@ PAGES = {
     skip=('#story', 'Skip to the story'),
     header=dict(HOME_HREF='/', HOME_HREF_MENU='/', STORY_ACTIVE=' active', STORY_CURRENT=' aria-current="page"')),
 }
+# Product data for the shop: one JSON file, kept in step with Depop by scripts/depop_sync.py.
+shop = json.load(open('data/depop-products.json'))
+PRODUCTS_JS = json.dumps([{k: x[k] for k in ('id', 'n', 'name', 'price', 'desc')} for x in shop['products']], ensure_ascii=False, indent=1)
+DEPOP_JS = json.dumps({**{x['id']: x['url'] for x in shop['products']}, **shop.get('aliases', {})}, indent=1)
+
 for out, p in PAGES.items():
     header = header_t
     for k, v in p['header'].items(): header = header.replace('{{%s}}' % k, v)
     html = open(p['src']).read()
     for k, v in {'TITLE': p['title'], 'DESC': p['desc'], 'PRELOAD': p['preload'], 'CSS': css, 'HEADER': header, 'FOOTER': footer,
-                 'SPRITE': sprite, 'COMMON_JS': common, 'PAGE_JS': open(p['js']).read(),
+                 'SPRITE': sprite, 'COMMON_JS': common, 'PAGE_JS': open(p['js']).read().replace('/*__PRODUCTS__*/[]', PRODUCTS_JS).replace('/*__DEPOP__*/{}', DEPOP_JS),
                  'SKIP_HREF': p['skip'][0], 'SKIP_TEXT': p['skip'][1]}.items():
         html = html.replace('{{%s}}' % k, v)
     assert '{{' not in html.replace('{{', '', 0) or True

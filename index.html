@@ -711,24 +711,55 @@ document.addEventListener('click', e => {
 
 /* ================= home page ================= */
 /* ================= data ================= */
+/* Names, prices and descriptions come from data/depop-products.json, which scripts/depop_sync.py keeps in step with the
+   Depop listings. build.py fills these two placeholders; edit the JSON, not this file. */
 const PRODUCTS = [
-  { id:'starburst-no-1', n:1, name:'Framed handmade brown filet crochet butterfly wall art in white frame', price:42.70, desc:'made by me!\nFRAME NOT INCLUDED\nwithout frame. 29.5 cm long x 24.cm tall' },
-  { id:'radial-bloom', n:3, name:'Handmade brown filet crochet sand dollar wall art', price:37.45, desc:'FRAME NOT INCLUDED\nwithout frame: 19.5 cm long x 16 cm tall' },
-  { id:'cobalt-study', n:2, name:'Handmade brown filet crochet sea shell wall art', price:37.45, desc:'made by me!\nFRAME NOT INCLUDED\nwithout frame: 19 cm long x 15.5 cm tall' },
-  { id:'hearth-frame', n:4, name:'Framed handmade brown filet crochet beetle wall art in wooden frame', price:47.95, desc:'made by me!\nFRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22 cm long x 30 cm tall' },
-  { id:'openwork-study-i', n:5, name:'Brown framed filet crochet abstract flower heart wall art', price:37.45, desc:'FRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22.5 cm long x 23 cm tall' }
+ {
+  "id": "starburst-no-1",
+  "n": 1,
+  "name": "Framed handmade brown filet crochet butterfly wall art in white frame",
+  "price": 42.7,
+  "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame. 29.5 cm long x 24.cm tall"
+ },
+ {
+  "id": "radial-bloom",
+  "n": 3,
+  "name": "Handmade brown filet crochet sand dollar wall art",
+  "price": 37.45,
+  "desc": "FRAME NOT INCLUDED\nwithout frame: 19.5 cm long x 16 cm tall"
+ },
+ {
+  "id": "cobalt-study",
+  "n": 2,
+  "name": "Handmade brown filet crochet sea shell wall art",
+  "price": 37.45,
+  "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame: 19 cm long x 15.5 cm tall"
+ },
+ {
+  "id": "hearth-frame",
+  "n": 4,
+  "name": "Framed handmade brown filet crochet beetle wall art in wooden frame",
+  "price": 47.95,
+  "desc": "made by me!\nFRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22 cm long x 30 cm tall"
+ },
+ {
+  "id": "openwork-study-i",
+  "n": 5,
+  "name": "Brown framed filet crochet abstract flower heart wall art",
+  "price": 37.45,
+  "desc": "FRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22.5 cm long x 23 cm tall"
+ }
 ];
-/* Names, prices, descriptions, tags and colors are read from the Depop listings (the listing is the source).
-   Where each piece lives on Depop. Several site photos show the same design, so some share a listing.
+/* Where each piece lives on Depop. Several site photos show the same design, so some share a listing.
    Anything without a confirmed listing falls back to the shop page. */
 const DEPOP_SHOP = 'https://www.depop.com/chumpchangecrochet/';
 const DEPOP = {
-  'starburst-no-1':    'https://www.depop.com/products/chumpchangecdochet-framed-handmade-brown-filet-crochet-15ae/', // butterfly
-  'cobalt-study':      'https://www.depop.com/products/chumpchangecrocmet-framed-handmade-brown-filet-crochet-82be/', // sea shell
-  'radial-bloom':      'https://www.depop.com/products/chompchangecrochet-framed-handmade-brown-filet-crochet-7857/', // sand dollar
-  'hearth-frame':      'https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/', // beetle
-  'meadow-loop':       'https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/', // beetle
-  'openwork-study-i':  'https://www.depop.com/products/chumpchangecroch7t-brown-framed-filet-crochet-abstract-1879/'  // abstract heart
+ "starburst-no-1": "https://www.depop.com/products/chumpchangecdochet-framed-handmade-brown-filet-crochet-15ae/",
+ "radial-bloom": "https://www.depop.com/products/chompchangecrochet-framed-handmade-brown-filet-crochet-7857/",
+ "cobalt-study": "https://www.depop.com/products/chumpchangecrocmet-framed-handmade-brown-filet-crochet-82be/",
+ "hearth-frame": "https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/",
+ "openwork-study-i": "https://www.depop.com/products/chumpchangecroch7t-brown-framed-filet-crochet-abstract-1879/",
+ "meadow-loop": "https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/"
 };
 const depopUrl = id => DEPOP[id] || DEPOP_SHOP;
 /* Prices are the shoppers' prices on Depop (they include Depop's marketplace fee). A piece without a confirmed listing has no price. */

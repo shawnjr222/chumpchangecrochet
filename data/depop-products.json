@@ -1,0 +1,48 @@
+{
+  "_note": "Source for the shop grid and quick view. Synced from the Depop listings by scripts/depop_sync.py (weekly scheduled task). Edit by hand only to fix something Depop can't.",
+  "products": [
+    {
+      "id": "starburst-no-1",
+      "n": 1,
+      "url": "https://www.depop.com/products/chumpchangecdochet-framed-handmade-brown-filet-crochet-15ae/",
+      "name": "Framed handmade brown filet crochet butterfly wall art in white frame",
+      "price": 42.7,
+      "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame. 29.5 cm long x 24.cm tall"
+    },
+    {
+      "id": "radial-bloom",
+      "n": 3,
+      "url": "https://www.depop.com/products/chompchangecrochet-framed-handmade-brown-filet-crochet-7857/",
+      "name": "Handmade brown filet crochet sand dollar wall art",
+      "price": 37.45,
+      "desc": "FRAME NOT INCLUDED\nwithout frame: 19.5 cm long x 16 cm tall"
+    },
+    {
+      "id": "cobalt-study",
+      "n": 2,
+      "url": "https://www.depop.com/products/chumpchangecrocmet-framed-handmade-brown-filet-crochet-82be/",
+      "name": "Handmade brown filet crochet sea shell wall art",
+      "price": 37.45,
+      "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame: 19 cm long x 15.5 cm tall"
+    },
+    {
+      "id": "hearth-frame",
+      "n": 4,
+      "url": "https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/",
+      "name": "Framed handmade brown filet crochet beetle wall art in wooden frame",
+      "price": 47.95,
+      "desc": "made by me!\nFRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22 cm long x 30 cm tall"
+    },
+    {
+      "id": "openwork-study-i",
+      "n": 5,
+      "url": "https://www.depop.com/products/chumpchangecroch7t-brown-framed-filet-crochet-abstract-1879/",
+      "name": "Brown framed filet crochet abstract flower heart wall art",
+      "price": 37.45,
+      "desc": "FRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22.5 cm long x 23 cm tall"
+    }
+  ],
+  "aliases": {
+    "meadow-loop": "https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/"
+  }
+}
