@@ -32,10 +32,24 @@ shop = json.load(open('data/depop-products.json'))
 PRODUCTS_JS = json.dumps([{k: x[k] for k in ('id', 'n', 'name', 'price', 'desc')} for x in shop['products']], ensure_ascii=False, indent=1)
 DEPOP_JS = json.dumps({**{x['id']: x['url'] for x in shop['products']}, **shop.get('aliases', {})}, indent=1)
 
+# Instagram carousel: the six newest posts, from data/instagram.json (kept current by scripts/ig_sync.py).
+import datetime
+def ig_cards():
+    out = []
+    for x in json.load(open('data/instagram.json'))['posts']:
+        d = datetime.date.fromisoformat(x['date'])
+        label = f"{d.strftime('%b')} {d.day}, {d.year}"
+        out.append(f'      <a class="ig-card" href="https://www.instagram.com{x["path"]}" target="_blank" rel="noopener noreferrer" aria-label="View the post from {label} on Instagram">\n'
+                   f'        <div class="ph"><img class="loaded" src="{x["img"]}" alt="" width="640" height="640" loading="lazy" decoding="async"></div>\n'
+                   f'      </a>')
+    return '\n'.join(out)
+IG_CARDS = ig_cards()
+
 for out, p in PAGES.items():
     header = header_t
     for k, v in p['header'].items(): header = header.replace('{{%s}}' % k, v)
     html = open(p['src']).read()
+    html = html.replace('{{IG_CARDS}}', IG_CARDS)
     for k, v in {'TITLE': p['title'], 'DESC': p['desc'], 'PRELOAD': p['preload'], 'CSS': css, 'HEADER': header, 'FOOTER': footer,
                  'SPRITE': sprite, 'COMMON_JS': common, 'PAGE_JS': open(p['js']).read().replace('/*__PRODUCTS__*/[]', PRODUCTS_JS).replace('/*__DEPOP__*/{}', DEPOP_JS),
                  'SKIP_HREF': p['skip'][0], 'SKIP_TEXT': p['skip'][1]}.items():

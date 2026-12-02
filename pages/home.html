@@ -61,7 +61,7 @@
     </div>
   </section>
 
-  <!-- INSTAGRAM: the latest posts as a swipeable carousel. Each card links to its post. To update, change the href (post link) and the img src of each .ig-card. -->
+  <!-- INSTAGRAM: the latest posts as a swipeable carousel. Each card links to its post. The cards come from data/instagram.json, kept current by scripts/ig_sync.py. -->
   <section class="ig" id="instagram">
     <div class="wrap">
       <div class="ig-head" data-reveal>
@@ -71,24 +71,7 @@
       </div>
     </div>
     <div class="ig-track" id="igTrack" role="region" aria-label="Latest Instagram posts" tabindex="0" data-reveal>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/Ddhr4aAj_Rq/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Sep 20, 2026 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-1.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/DckNt65G4_P/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Aug 27, 2026 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-2.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/DI0ESyBx3i8/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Apr 23, 2025 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-3.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/DHgrVuYPmAZ/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Mar 22, 2025 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-4.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/DE76JckSUl9/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Jan 17, 2025 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
-      <a class="ig-card" href="https://www.instagram.com/chumpchangecrochet/p/DD47lHsSxAV/" target="_blank" rel="noopener noreferrer" aria-label="View the post from Dec 22, 2024 on Instagram">
-        <div class="ph"><img class="loaded" src="assets/img/ig-6.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
-      </a>
+{{IG_CARDS}}
     </div>
   </section>
 </main>
