@@ -11,7 +11,7 @@ results.json: [{"url": ..., "ok": true, "price": "42.70", "availability": "https
                 "description": "<raw listing text>"}, ...]
 
 What it changes: price, description and name, when they differ from Depop.
-What it never changes, only reports: a listing that is sold, removed or unreadable.
+What it never changes, only reports: a listing that is sold, removed or unreadable, or a price that moves by more than 50%.
 Exit code: 0 nothing changed, 10 the data file changed (rebuild, commit, push), 2 bad input.
 """
 import json
@@ -62,7 +62,9 @@ def main() -> int:
             notes.append(f"{p['id']}: no longer in stock on Depop ({r.get('availability')}); left on the site, your call")
         title, body = clean_desc(r.get('description') or '')
         price = round(float(r['price']), 2) if r.get('price') else None
-        if price is not None and price != p['price']:
+        if price is not None and price != p['price'] and (price <= 0 or abs(price - p['price']) / p['price'] > 0.5):
+            notes.append(f"{p['id']}: price ${p['price']:.2f} -> ${price:.2f} looks like a misread (over 50% change); left as is, check Depop")
+        elif price is not None and price != p['price']:
             changed.append(f"{p['id']} price ${p['price']:.2f} -> ${price:.2f}")
             p['price'] = price
         if body != p['desc']:
