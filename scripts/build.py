@@ -22,7 +22,7 @@ PAGES = {
     header=dict(HOME_HREF='#top', HOME_HREF_MENU='#shop', STORY_ACTIVE='', STORY_CURRENT='')),
   'about/index.html': dict(src='pages/story.html', js='parts/story.js',
     title='Chump Change Crochet | About',
-    desc='Chump Change Crochet started about four years ago as a self-taught hobby. Every piece is crocheted and carefully blocked by hand in small batches.',
+    desc='Chump Change Crochet started in 2022 as a self-taught hobby. Every piece is crocheted and carefully blocked by hand in small batches.',
     preload='',
     skip=('#story', 'Skip to the story'),
     header=dict(HOME_HREF='/', HOME_HREF_MENU='/', STORY_ACTIVE=' active', STORY_CURRENT=' aria-current="page"')),
