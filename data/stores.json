@@ -1,0 +1,22 @@
+{
+  "_how_to_add_a_store": "Add an object to \"stores\" (they stack top to bottom). Each store shows its first two photos as hanging frames; \"pos\" and \"zoom\" crop a photo (pos is the focal point, zoom 1 = no crop). Put photos in assets/img/stores/ (3:4 portrait, about 900 x 1200 WebP), then run python3 scripts/build.py. \"url\" and \"address\" are optional.",
+  "stores": [
+    {
+      "id": "sunset-mercantile",
+      "name": "Sunset Mercantile & Emporium",
+      "city": "San Francisco",
+      "address": "653 Irving St",
+      "url": "https://sunsetmercantilesf.com",
+      "photos": [
+        {
+          "img": "assets/img/stores/sunset-mercantile-1.webp",
+          "alt": "Framed Chump Change Crochet pieces hanging on a wood wall at Sunset Mercantile & Emporium"
+        },
+        {
+          "img": "assets/img/stores/sunset-mercantile-outside.webp",
+          "alt": "The Sunset Mercantile & Emporium storefront on Irving Street, with its yellow sign and open door"
+        }
+      ]
+    }
+  ]
+}

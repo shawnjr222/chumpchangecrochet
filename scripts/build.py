@@ -45,11 +45,45 @@ def ig_cards():
     return '\n'.join(out)
 IG_CARDS = ig_cards()
 
+# In-store section: per store, two photos hang as frames from one rail, and the price tag hangs from the second frame.
+# FRAMES: (left %, top % of the wall height, width %, aspect ratio) for each frame, so the wires can be drawn from the rail to it.
+FRAMES = [(4, 12, 40, '3/4'), (52, 5, 44, '4/3')]
+def store_blocks():
+    from html import escape as e
+    from urllib.parse import quote_plus
+    arrow = '<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg class="ic"><use href="#i-out"/></svg></span><span class="arrow-in"><svg class="ic"><use href="#i-out"/></svg></span></span>'
+    out = []
+    for s in json.load(open('data/stores.json'))['stores']:
+        place = ', '.join(x for x in (s['name'], s.get('address'), s.get('city')) if x)
+        maps = 'https://www.google.com/maps/search/?api=1&query=' + quote_plus(place)
+        site = ''
+        if s.get('url'):
+            site = f'<a class="tag-site-text" href="{e(s["url"])}" target="_blank" rel="noopener noreferrer">Visit their site {arrow}</a>'
+        parts = ['<span class="rail" aria-hidden="true"></span>']
+        for n, (p, (l, t, w, ar)) in enumerate(zip(s['photos'][:2], FRAMES), 1):
+            for x in (l + w * .22, l + w * .78):
+                parts.append(f'<i class="wire" aria-hidden="true" style="left:{x:.1f}%;height:{t}%"></i>')
+            crop = ''
+            if p.get('zoom') or p.get('pos'):
+                pos = p.get('pos', '50% 50%')
+                crop = f' style="object-position:{pos};transform-origin:{pos};transform:scale({p.get("zoom", 1)})"'
+            parts.append(
+                f'<div class="frame f{n}" style="left:{l}%;top:{t}%;width:{w}%;--ar:{ar}"><div class="ph">'
+                f'<img class="loaded" src="{e(p["img"])}" alt="{e(p.get("alt", ""))}" width="900" height="1200" loading="lazy" decoding="async"{crop}></div></div>')
+        tag = (f'<div class="store-tag"><span class="tag-string" aria-hidden="true"></span><div class="tag-body">'
+               f'<span class="tag-hole" aria-hidden="true"></span><span class="caps tag-kicker">Hanging here</span>'
+               f'<h3>{e(s["name"])}</h3><a class="tag-addr" href="{e(maps)}" target="_blank" rel="noopener noreferrer" aria-label="Directions to {e(place)} in Google Maps">{e(s.get("address", ""))}<br>{e(s.get("city", ""))}</a>'
+               f'{site}'
+               f'<span class="tag-bars" aria-hidden="true"></span></div></div>')
+        out.append('      <article class="store" data-reveal>\n        <div class="store-wall">\n          ' + '\n          '.join(parts) + '\n          ' + tag + '\n        </div>\n      </article>')
+    return '\n'.join(out)
+STORE_BLOCKS = store_blocks()
+
 for out, p in PAGES.items():
     header = header_t
     for k, v in p['header'].items(): header = header.replace('{{%s}}' % k, v)
     html = open(p['src']).read()
-    html = html.replace('{{IG_CARDS}}', IG_CARDS)
+    html = html.replace('{{IG_CARDS}}', IG_CARDS).replace('{{STORE_BLOCKS}}', STORE_BLOCKS)
     for k, v in {'TITLE': p['title'], 'DESC': p['desc'], 'PRELOAD': p['preload'], 'CSS': css, 'HEADER': header, 'FOOTER': footer,
                  'SPRITE': sprite, 'COMMON_JS': common, 'PAGE_JS': open(p['js']).read().replace('/*__PRODUCTS__*/[]', PRODUCTS_JS).replace('/*__DEPOP__*/{}', DEPOP_JS),
                  'SKIP_HREF': p['skip'][0], 'SKIP_TEXT': p['skip'][1]}.items():

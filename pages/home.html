@@ -61,6 +61,18 @@
     </div>
   </section>
 
+  <!-- IN STORE: where to find the pieces in person. One block per store, from data/stores.json (add a store there and rebuild). -->
+  <section class="stores" id="in-store">
+    <div class="wrap">
+      <div class="ig-head" data-reveal>
+        <div>
+          <h2>Find us <em>in store</em></h2>
+        </div>
+      </div>
+{{STORE_BLOCKS}}
+    </div>
+  </section>
+
   <!-- INSTAGRAM: the latest posts as a swipeable carousel. Each card links to its post. The cards come from data/instagram.json, kept current by scripts/ig_sync.py. -->
   <section class="ig" id="instagram">
     <div class="wrap">

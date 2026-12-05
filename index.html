@@ -197,6 +197,33 @@
   .price{font-variant-numeric:tabular-nums;font-weight:500;color:var(--red)}
 
   /* ---------- instagram feature: a scroll-snap carousel ---------- */
+  .stores{padding:96px 0 104px}
+  .stores .ig-head{margin-bottom:40px}
+  .store+.store{margin-top:72px}
+  /* the wall: a thin rail across the top, wires down to each frame, and the price tag hanging from the middle frame */
+  .store-wall{position:relative;aspect-ratio:16/11;max-width:1100px;margin-inline:auto}
+  .rail{position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px;background:var(--ink);box-shadow:0 2px 4px rgba(var(--shadow-rgb),.25)}
+  .wire{position:absolute;top:5px;width:1px;background:rgba(var(--shadow-rgb),.4)}
+  .frame{position:absolute;background:var(--paper);padding:.7vw;padding:clamp(6px,.9vw,10px);border-radius:2px;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.12),0 18px 34px -16px rgba(var(--shadow-rgb),.4);transform-origin:50% -6vw;transition:transform 700ms var(--ease-emph)}
+  .frame .ph{aspect-ratio:var(--ar)}
+  .frame .ph img{will-change:transform}
+  .f1{transform:rotate(-1.4deg)}.f2{transform:rotate(1deg)}
+  @media (hover:hover){.store-wall:hover .frame{transform:rotate(0)}}
+  .store-tag{position:absolute;left:59.5%;top:57%;width:min(29%,310px);z-index:2;transform-origin:50% -9%;animation:tagSway 6s ease-in-out infinite}
+  /* the string runs up from the tag to the bottom of the middle frame it hangs from */
+  .tag-string{position:absolute;left:50%;bottom:calc(100% - 22px);width:1.5px;height:11vw;max-height:110px;background:var(--kraft-dark);transform:translateX(-50%)}
+  .tag-body{position:relative;background:var(--paper);padding:38px 18px 16px;clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%);display:flex;flex-direction:column;gap:8px;filter:drop-shadow(0 8px 12px rgba(var(--shadow-rgb),.22))}
+  .tag-hole{position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cream-2);box-shadow:inset 0 1px 2px rgba(var(--shadow-rgb),.45),0 0 0 3px var(--kraft)}
+  .tag-kicker{color:var(--red);margin:0}
+  .tag-body h3{font-family:var(--font-serif);font-weight:var(--hw);font-size:calc(clamp(18px,1.9vw,23px)*var(--hs));line-height:1.12}
+  .tag-addr{align-self:flex-start;color:var(--ink-body);line-height:1.5;text-decoration:underline;text-decoration-color:rgba(var(--accent-rgb),.55);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color var(--fx) var(--ease-fx),text-decoration-color var(--fx) var(--ease-fx)}
+  .tag-addr:hover{color:var(--red);text-decoration-color:var(--red)}
+  .tag-site-text{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--link-green);text-decoration:none;padding:2px 0}
+  .tag-site-text .arrow-slide{width:16px;height:16px}
+  .tag-bars{height:24px;margin-top:6px;opacity:.8;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px)}
+  @keyframes tagSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  @media (hover:hover){.store-wall:hover .store-tag{animation-duration:2.4s}}
+  @media (prefers-reduced-motion:reduce){.store-tag{animation:none}.frame{transition:none}}
   .ig{--ig-pad:max(32px,calc((100vw - 1240px)/2 + 32px));background:var(--cream-2);padding:104px 0 112px;overflow:hidden}
   .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
   .ig-head h2{font-family:var(--font-serif);font-weight:var(--hw);font-size:calc(clamp(34px,4vw,52px)*var(--hs));line-height:1.05;letter-spacing:calc(-.02em*var(--ls))}
@@ -320,6 +347,14 @@
     .pitem p{margin-left:auto;margin-right:auto}
     .pitem:first-child{border-top:0}
     .shop{padding:72px 0 96px}
+    .stores{padding:72px 0 72px}
+    .store-wall{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:34px;padding-top:44px}
+    .rail,.wire{display:none}
+    .frame{position:relative;left:auto!important;top:auto!important;width:auto!important}
+    .f1{grid-column:1/-1;width:86%!important;justify-self:center}
+    .f2{grid-column:1/-1;width:92%!important;justify-self:center}
+    .store-tag{position:relative;left:auto;top:auto;grid-column:1/-1;width:min(86%,340px);justify-self:center;margin-top:20px}
+    .tag-string{height:40px}
     .ig{--ig-pad:20px;padding:72px 0 80px}
     .ig-head{flex-direction:column;align-items:center;text-align:center;margin-bottom:32px}
     .ig-track{gap:14px}
@@ -416,6 +451,29 @@
         <h2 data-reveal>Latest listings</h2>
       </div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- IN STORE: where to find the pieces in person. One block per store, from data/stores.json (add a store there and rebuild). -->
+  <section class="stores" id="in-store">
+    <div class="wrap">
+      <div class="ig-head" data-reveal>
+        <div>
+          <h2>Find us <em>in store</em></h2>
+        </div>
+      </div>
+      <article class="store" data-reveal>
+        <div class="store-wall">
+          <span class="rail" aria-hidden="true"></span>
+          <i class="wire" aria-hidden="true" style="left:12.8%;height:12%"></i>
+          <i class="wire" aria-hidden="true" style="left:35.2%;height:12%"></i>
+          <div class="frame f1" style="left:4%;top:12%;width:40%;--ar:3/4"><div class="ph"><img class="loaded" src="assets/img/stores/sunset-mercantile-1.webp" alt="Framed Chump Change Crochet pieces hanging on a wood wall at Sunset Mercantile &amp; Emporium" width="900" height="1200" loading="lazy" decoding="async"></div></div>
+          <i class="wire" aria-hidden="true" style="left:61.7%;height:5%"></i>
+          <i class="wire" aria-hidden="true" style="left:86.3%;height:5%"></i>
+          <div class="frame f2" style="left:52%;top:5%;width:44%;--ar:4/3"><div class="ph"><img class="loaded" src="assets/img/stores/sunset-mercantile-outside.webp" alt="The Sunset Mercantile &amp; Emporium storefront on Irving Street, with its yellow sign and open door" width="900" height="1200" loading="lazy" decoding="async"></div></div>
+          <div class="store-tag"><span class="tag-string" aria-hidden="true"></span><div class="tag-body"><span class="tag-hole" aria-hidden="true"></span><span class="caps tag-kicker">Hanging here</span><h3>Sunset Mercantile &amp; Emporium</h3><a class="tag-addr" href="https://www.google.com/maps/search/?api=1&amp;query=Sunset+Mercantile+%26+Emporium%2C+653+Irving+St%2C+San+Francisco" target="_blank" rel="noopener noreferrer" aria-label="Directions to Sunset Mercantile &amp; Emporium, 653 Irving St, San Francisco in Google Maps">653 Irving St<br>San Francisco</a><a class="tag-site-text" href="https://sunsetmercantilesf.com" target="_blank" rel="noopener noreferrer">Visit their site <span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg class="ic"><use href="#i-out"/></svg></span><span class="arrow-in"><svg class="ic"><use href="#i-out"/></svg></span></span></a><span class="tag-bars" aria-hidden="true"></span></div></div>
+        </div>
+      </article>
     </div>
   </section>
 
