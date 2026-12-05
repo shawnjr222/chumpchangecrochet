@@ -174,7 +174,7 @@
   .pitem p{font-size:14px;color:var(--ink-soft);max-width:34ch}
 
   /* ---------- shop ---------- */
-  .shop{padding:104px 0 112px}
+  .shop{padding:104px 0 56px}
   .shop-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
   .shop-head h2{font-family:var(--font-serif);font-weight:var(--hw);font-size:calc(clamp(36px,4.2vw,56px)*var(--hs));letter-spacing:calc(-.02em*var(--ls));line-height:1.05}
   .shop-head h2 em{font-style:normal;color:var(--red)}
@@ -196,18 +196,17 @@
   .price{font-variant-numeric:tabular-nums;font-weight:500;color:var(--red)}
 
   /* ---------- instagram feature: a scroll-snap carousel ---------- */
-  .stores{padding:96px 0 104px}
+  .stores{padding:40px 0 104px}
   .stores .ig-head{margin-bottom:40px}
   .store+.store{margin-top:72px}
   /* the wall: a thin rail across the top, wires down to each frame, and the price tag hanging from the middle frame */
   .store-wall{position:relative;aspect-ratio:16/11;max-width:1100px;margin-inline:auto}
   .rail{position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px;background:var(--ink);box-shadow:0 2px 4px rgba(var(--shadow-rgb),.25)}
   .wire{position:absolute;top:5px;width:1px;background:rgba(var(--shadow-rgb),.4)}
-  .frame{position:absolute;background:var(--paper);padding:.7vw;padding:clamp(6px,.9vw,10px);border-radius:2px;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.12),0 18px 34px -16px rgba(var(--shadow-rgb),.4);}
-  .frame .ph{aspect-ratio:var(--ar)}
-  .frame .ph img{will-change:transform}
-  .f1{transform:rotate(-1.4deg)}.f2{transform:rotate(1deg)}
-  .store-tag{position:absolute;left:59.5%;top:57%;width:min(29%,310px);z-index:2;transform-origin:50% -9%;animation:tagSway 6s ease-in-out infinite}
+  .store-wall .frame{position:absolute;z-index:1;background:var(--paper);padding:.7vw;padding:clamp(6px,.9vw,10px);border-radius:2px;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.12),0 18px 34px -16px rgba(var(--shadow-rgb),.4);}
+  .store-wall .frame .ph{aspect-ratio:var(--ar)}
+  .store-wall .frame .ph img{will-change:transform}
+  .store-tag{position:absolute;left:59.5%;top:57%;width:min(29%,310px);z-index:0;transform-origin:50% -9%;animation:tagSway 6s ease-in-out infinite}
   /* the string runs up from the tag to the bottom of the middle frame it hangs from */
   .tag-string{position:absolute;left:50%;bottom:calc(100% - 22px);width:1.5px;height:11vw;max-height:110px;background:var(--kraft-dark);transform:translateX(-50%)}
   .tag-body{position:relative;background:var(--paper);padding:38px 18px 16px;clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%);display:flex;flex-direction:column;gap:8px;filter:drop-shadow(0 8px 12px rgba(var(--shadow-rgb),.22))}
@@ -344,15 +343,19 @@
     .pitem{border-left:0;border-top:1px solid var(--line);padding:22px 0;text-align:center}
     .pitem p{margin-left:auto;margin-right:auto}
     .pitem:first-child{border-top:0}
-    .shop{padding:72px 0 96px}
-    .stores{padding:72px 0 72px}
-    .store-wall{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:34px;padding-top:44px}
+    .shop{padding:72px 0 40px}
+    .stores{padding:40px 0 72px}
+    .store-wall{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:34px}
     .rail,.wire{display:none}
-    .frame{position:relative;left:auto!important;top:auto!important;width:auto!important}
-    .f1{grid-column:1/-1;width:86%!important;justify-self:center}
-    .f2{grid-column:1/-1;width:92%!important;justify-self:center}
-    .store-tag{position:relative;left:auto;top:auto;grid-column:1/-1;width:min(86%,340px);justify-self:center;margin-top:20px}
-    .tag-string{height:40px}
+    /* on a phone the pieces hang in a chain: photo > photo > tag, each joined by two wires */
+    .store-wall .frame::before,.store-wall .frame::after{content:"";position:absolute;bottom:100%;width:1px;height:34px;background:rgba(var(--shadow-rgb),.4)}
+    .store-wall .frame::before{left:22%}.store-wall .frame::after{left:78%}
+    .store-wall .f1::before,.store-wall .f1::after{display:none}
+    .store-wall .frame{position:relative;z-index:1;left:auto!important;top:auto!important;width:auto!important}
+    .f1{grid-column:1/-1;width:88%!important;justify-self:center}
+    .f2{grid-column:1/-1;width:88%!important;justify-self:center}
+    .store-tag{position:relative;left:auto;top:auto;grid-column:1/-1;width:min(86%,340px);justify-self:center}
+    .tag-string{height:56px}
     .ig{--ig-pad:20px;padding:72px 0 80px}
     .ig-head{flex-direction:column;align-items:center;text-align:center;margin-bottom:32px}
     .ig-track{gap:14px}
