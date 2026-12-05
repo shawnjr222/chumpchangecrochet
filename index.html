@@ -204,11 +204,10 @@
   .store-wall{position:relative;aspect-ratio:16/11;max-width:1100px;margin-inline:auto}
   .rail{position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px;background:var(--ink);box-shadow:0 2px 4px rgba(var(--shadow-rgb),.25)}
   .wire{position:absolute;top:5px;width:1px;background:rgba(var(--shadow-rgb),.4)}
-  .frame{position:absolute;background:var(--paper);padding:.7vw;padding:clamp(6px,.9vw,10px);border-radius:2px;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.12),0 18px 34px -16px rgba(var(--shadow-rgb),.4);transform-origin:50% -6vw;transition:transform 700ms var(--ease-emph)}
+  .frame{position:absolute;background:var(--paper);padding:.7vw;padding:clamp(6px,.9vw,10px);border-radius:2px;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.12),0 18px 34px -16px rgba(var(--shadow-rgb),.4);}
   .frame .ph{aspect-ratio:var(--ar)}
   .frame .ph img{will-change:transform}
   .f1{transform:rotate(-1.4deg)}.f2{transform:rotate(1deg)}
-  @media (hover:hover){.store-wall:hover .frame{transform:rotate(0)}}
   .store-tag{position:absolute;left:59.5%;top:57%;width:min(29%,310px);z-index:2;transform-origin:50% -9%;animation:tagSway 6s ease-in-out infinite}
   /* the string runs up from the tag to the bottom of the middle frame it hangs from */
   .tag-string{position:absolute;left:50%;bottom:calc(100% - 22px);width:1.5px;height:11vw;max-height:110px;background:var(--kraft-dark);transform:translateX(-50%)}
@@ -223,7 +222,7 @@
   .tag-bars{height:24px;margin-top:6px;opacity:.8;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px)}
   @keyframes tagSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
   @media (hover:hover){.store-wall:hover .store-tag{animation-duration:2.4s}}
-  @media (prefers-reduced-motion:reduce){.store-tag{animation:none}.frame{transition:none}}
+  @media (prefers-reduced-motion:reduce){.store-tag{animation:none}}
   .ig{--ig-pad:max(32px,calc((100vw - 1240px)/2 + 32px));background:var(--cream-2);padding:104px 0 112px;overflow:hidden}
   .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
   .ig-head h2{font-family:var(--font-serif);font-weight:var(--hw);font-size:calc(clamp(34px,4vw,52px)*var(--hs));line-height:1.05;letter-spacing:calc(-.02em*var(--ls))}
