@@ -146,5 +146,43 @@ grid.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) { e.preventDefault(); openQV(e.target.dataset.open); }
 });
 
+/* ================= store price tag: a gentle pendulum =================
+   Swings on its own. On hover (or keyboard focus) it glides back to centre and rests. On leaving it carries on in
+   the direction it was travelling, building back up slowly. Angle and speed are always continuous, so it never jumps. */
+document.querySelectorAll('.store-tag').forEach(tag => {
+  const SWING = 2, OMEGA = 2 * Math.PI / 6;   // degrees each way; one full swing every 6 s
+  const SETTLE = 1.2, BUILD = .8;             // how fast it glides to centre, and how fast the swing builds back
+  const RAMP = 1.4;                           // seconds to ease the brake on (and off), so the stop is never abrupt
+  let angle = -SWING, speed = 0, dir = 1, held = false, brake = 0, last = 0;
+  tag.style.transform = `rotate(${angle}deg)`;
+  const hold = () => { held = true; };
+  const release = () => {
+    if (tag.matches(':hover') || tag.matches(':focus-within')) return;
+    held = false;
+    speed = dir * Math.max(Math.abs(speed), SWING * OMEGA * .15);   // a small push the same way it was going
+  };
+  tag.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') hold(); });
+  tag.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') release(); });
+  tag.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(); });
+  tag.addEventListener('focusout', () => setTimeout(release));
+  requestAnimationFrame(function step(now) {
+    const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
+    last = now;
+    if (reduced()) { tag.style.transform = ''; return requestAnimationFrame(step); }
+    // `brake` slides between free swinging (0) and settling at centre (1), so the forces change gradually, never at once.
+    brake = Math.min(1, Math.max(0, brake + (held ? dt : -dt) / RAMP));
+    const e = brake * brake * (3 - 2 * brake);                                 // ease in and out
+    const energy = (angle * angle + (speed / OMEGA) ** 2) / (SWING * SWING);  // 1 = swinging at full size
+    const pull = OMEGA * OMEGA + e * (SETTLE * SETTLE - OMEGA * OMEGA);
+    const drag = e * 2 * SETTLE + (1 - e) * BUILD * (energy - 1);
+    const accel = -pull * angle - drag * speed;
+    speed += accel * dt;
+    angle += speed * dt;
+    if (Math.abs(speed) > .05) dir = Math.sign(speed);
+    tag.style.transform = `rotate(${angle.toFixed(3)}deg)`;
+    requestAnimationFrame(step);
+  });
+});
+
 /* ================= intro ================= */
 startIntro(heroIntro);
