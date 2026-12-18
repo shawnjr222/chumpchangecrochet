@@ -2,6 +2,11 @@
   "_note": "The six newest posts on the Instagram profile, newest first. Synced by scripts/ig_sync.py (daily scheduled task). Edit by hand only to fix something Instagram can't.",
   "posts": [
     {
+      "path": "/chumpchangecrochet/p/DhD2ozUGxsX/",
+      "date": "2026-12-17",
+      "img": "assets/img/ig/DhD2ozUGxsX.webp"
+    },
+    {
       "path": "/chumpchangecrochet/p/DgEQEX4m4-V/",
       "date": "2026-11-22",
       "img": "assets/img/ig/DgEQEX4m4-V.webp"
@@ -25,11 +30,6 @@
       "path": "/chumpchangecrochet/p/DHgrVuYPmAZ/",
       "date": "2025-03-22",
       "img": "assets/img/ig/DHgrVuYPmAZ.webp"
-    },
-    {
-      "path": "/chumpchangecrochet/p/DE76JckSUl9/",
-      "date": "2025-01-17",
-      "img": "assets/img/ig/DE76JckSUl9.webp"
     }
   ]
 }
