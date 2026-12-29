@@ -58,7 +58,10 @@ def main() -> int:
         if not r or not r.get('ok'):
             notes.append(f"{p['id']}: could not read the Depop listing (removed or blocked); left as is")
             continue
-        if 'InStock' not in (r.get('availability') or ''):
+        in_stock = 'InStock' in (r.get('availability') or '')
+        if in_stock and p.get('sold'):
+            notes.append(f"{p['id']}: back in stock on Depop but marked sold on the site; left as is, your call")
+        if not in_stock and not p.get('sold'):
             notes.append(f"{p['id']}: no longer in stock on Depop ({r.get('availability')}); left on the site, your call")
         title, body = clean_desc(r.get('description') or '')
         price = round(float(r['price']), 2) if r.get('price') else None

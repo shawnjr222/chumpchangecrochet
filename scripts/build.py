@@ -29,7 +29,7 @@ PAGES = {
 }
 # Product data for the shop: one JSON file, kept in step with Depop by scripts/depop_sync.py.
 shop = json.load(open('data/depop-products.json'))
-PRODUCTS_JS = json.dumps([{k: x[k] for k in ('id', 'n', 'name', 'price', 'desc')} for x in shop['products']], ensure_ascii=False, indent=1)
+PRODUCTS_JS = json.dumps([{k: x[k] for k in ('id', 'n', 'name', 'price', 'sold', 'desc') if k in x} for x in shop['products']], ensure_ascii=False, indent=1)
 DEPOP_JS = json.dumps({**{x['id']: x['url'] for x in shop['products']}, **shop.get('aliases', {})}, indent=1)
 
 # Instagram carousel: the six newest posts, from data/instagram.json (kept current by scripts/ig_sync.py).

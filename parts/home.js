@@ -9,7 +9,9 @@ const DEPOP = /*__DEPOP__*/{};
 const depopUrl = id => DEPOP[id] || DEPOP_SHOP;
 /* Prices are the shoppers' prices on Depop (they include Depop's marketplace fee). A piece without a confirmed listing has no price. */
 const money = n => n == null ? '' : '$' + Number(n).toFixed(2);
-const ariaPrice = p => p.price == null ? '' : ', ' + money(p.price);
+const ariaPrice = p => p.sold ? ', sold' : p.price == null ? '' : ', ' + money(p.price);
+/* "sold": true in the JSON shows Sold in place of the price, and the quick view stops offering to buy. */
+const priceLabel = p => p.sold ? 'Sold' : money(p.price);
 const byId = id => PRODUCTS.find(p => p.id === id);
 
 const heroImg = fillPhoto($('#heroPh'), GEN.hero, GEN.hero.widths.map(w => `assets/img/hero-1-${w}.webp ${w}w`).join(', '),
@@ -21,7 +23,7 @@ function cardHTML(p) {
     <div class="ph pimg" data-piece="${p.n}">
       <span class="quick" aria-hidden="true">View details</span>
     </div>
-    <div class="pmeta"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div></article>`;
+    <div class="pmeta"><h3>${p.name}</h3><span class="price">${priceLabel(p)}</span></div></article>`;
 }
 /* Latest listings rule. PRODUCTS is the shop's #crochet listings, newest first (the order the Depop shop page shows them).
    Six or more listings: show six. Fewer than six: show up to three. */
@@ -64,7 +66,7 @@ function openQV(id) {
   img.sizes = '(max-width:1020px) 100vw, 470px'; img.srcset = srcset(p.n);
   img.onload = () => img.classList.add('loaded');
   if (img.complete && img.naturalWidth) img.classList.add('loaded');
-  $('#qvName').textContent = p.name; $('#qvPrice').textContent = money(p.price) || 'See the price on Depop'; $('#qvDesc').textContent = p.desc; $('#qvDesc').hidden = !p.desc; $('#qvBuy').href = depopUrl(id);
+  $('#qvName').textContent = p.name; $('#qvPrice').textContent = priceLabel(p) || 'See the price on Depop'; $('#qvBuyText').textContent = p.sold ? 'View on Depop' : 'Buy on Depop'; $('#qvDesc').textContent = p.desc; $('#qvDesc').hidden = !p.desc; $('#qvBuy').href = depopUrl(id);
   qv.classList.add('open'); qv.setAttribute('aria-hidden', 'false');
   scrim.classList.add('open'); lockPage(true); openLayer = 'qv';
   $('#qvClose').focus({ preventScroll: true });
