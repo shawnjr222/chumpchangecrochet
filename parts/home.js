@@ -7,8 +7,8 @@ const PRODUCTS = /*__PRODUCTS__*/[];
 const DEPOP_SHOP = 'https://www.depop.com/chumpchangecrochet/';
 const DEPOP = /*__DEPOP__*/{};
 const depopUrl = id => DEPOP[id] || DEPOP_SHOP;
-/* Prices are the shoppers' prices on Depop (they include Depop's marketplace fee). A piece without a confirmed listing has no price. */
-const money = n => n == null ? '' : '$' + Number(n).toFixed(2);
+/* Prices are whole dollars, before the marketplace fee Depop adds for shoppers (scripts/depop_sync.py takes it off). A piece without a confirmed listing has no price. */
+const money = n => n == null ? '' : '$' + n;
 const ariaPrice = p => p.sold ? ', sold' : p.price == null ? '' : ', ' + money(p.price);
 /* "sold": true in the JSON shows Sold in place of the price, and the quick view stops offering to buy. */
 const priceLabel = p => p.sold ? 'Sold' : money(p.price);

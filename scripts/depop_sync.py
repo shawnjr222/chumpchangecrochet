@@ -10,7 +10,7 @@ results as a JSON list and passes the file here:
 results.json: [{"url": ..., "ok": true, "price": "42.70", "availability": "https://schema.org/InStock",
                 "description": "<raw listing text>"}, ...]
 
-What it changes: price, description and name, when they differ from Depop.
+What it changes: price, description and name, when they differ from Depop. Prices are saved as whole dollars, with Depop's marketplace fee taken off.
 What it never changes, only reports: a listing that is sold, removed or unreadable, or a price that moves by more than 50%.
 Exit code: 0 nothing changed, 10 the data file changed (rebuild, commit, push), 2 bad input.
 """
@@ -26,6 +26,13 @@ def tidy(s: str) -> str:
     s = s.replace('*', '')
     s = ''.join(c for c in s if ord(c) < 0x2000 or c in '\u2019\u2018\u201c\u201d\u2013\u2014')
     return re.sub(r'[ \t]+', ' ', s).strip()
+
+
+def base_price(shown: float):
+    """Depop shows shoppers the price plus a marketplace fee of about 5% + $0.70. Returns the whole-dollar price
+    before the fee, or None if the fee doesn't fit (it may have changed)."""
+    base = round((shown - 0.70) / 1.05)
+    return base if abs(base * 1.05 + 0.70 - shown) < 0.02 else None
 
 
 def clean_desc(raw: str):
@@ -64,7 +71,10 @@ def main() -> int:
         if not in_stock and not p.get('sold'):
             notes.append(f"{p['id']}: no longer in stock on Depop ({r.get('availability')}); left on the site, your call")
         title, body = clean_desc(r.get('description') or '')
-        price = round(float(r['price']), 2) if r.get('price') else None
+        shown = float(r['price']) if r.get('price') else None
+        price = base_price(shown) if shown is not None else None
+        if shown is not None and price is None:
+            notes.append(f"{p['id']}: Depop shows ${shown:.2f}, which is not a whole-dollar price plus the usual fee; left as is, your call")
         if price is not None and price != p['price'] and (price <= 0 or abs(price - p['price']) / p['price'] > 0.5):
             notes.append(f"{p['id']}: price ${p['price']:.2f} -> ${price:.2f} looks like a misread (over 50% change); left as is, check Depop")
         elif price is not None and price != p['price']:

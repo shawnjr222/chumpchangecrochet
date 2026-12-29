@@ -776,7 +776,7 @@ const PRODUCTS = [
   "id": "starburst-no-1",
   "n": 1,
   "name": "Framed handmade brown filet crochet butterfly wall art in white frame",
-  "price": 42.7,
+  "price": 40,
   "sold": true,
   "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame. 29.5 cm long x 24.cm tall"
  },
@@ -784,21 +784,21 @@ const PRODUCTS = [
   "id": "radial-bloom",
   "n": 3,
   "name": "Handmade brown filet crochet sand dollar wall art",
-  "price": 37.45,
+  "price": 35,
   "desc": "FRAME NOT INCLUDED\nwithout frame: 19.5 cm long x 16 cm tall"
  },
  {
   "id": "cobalt-study",
   "n": 2,
   "name": "Handmade brown filet crochet sea shell wall art",
-  "price": 37.45,
+  "price": 35,
   "desc": "made by me!\nFRAME NOT INCLUDED\nwithout frame: 19 cm long x 15.5 cm tall"
  },
  {
   "id": "hearth-frame",
   "n": 4,
   "name": "Framed handmade brown filet crochet beetle wall art in wooden frame",
-  "price": 47.95,
+  "price": 45,
   "sold": true,
   "desc": "made by me!\nFRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22 cm long x 30 cm tall"
  },
@@ -806,7 +806,7 @@ const PRODUCTS = [
   "id": "openwork-study-i",
   "n": 5,
   "name": "Brown framed filet crochet abstract flower heart wall art",
-  "price": 37.45,
+  "price": 35,
   "desc": "FRAME INCLUDED\nwith frame: 27.5 cm long x 38 in tall\nwithout frame: 22.5 cm long x 23 cm tall"
  }
 ];
@@ -822,8 +822,8 @@ const DEPOP = {
  "meadow-loop": "https://www.depop.com/products/chuppchangecrochet-framed-handmade-brown-filet-crochet-7457/"
 };
 const depopUrl = id => DEPOP[id] || DEPOP_SHOP;
-/* Prices are the shoppers' prices on Depop (they include Depop's marketplace fee). A piece without a confirmed listing has no price. */
-const money = n => n == null ? '' : '$' + Number(n).toFixed(2);
+/* Prices are whole dollars, before the marketplace fee Depop adds for shoppers (scripts/depop_sync.py takes it off). A piece without a confirmed listing has no price. */
+const money = n => n == null ? '' : '$' + n;
 const ariaPrice = p => p.sold ? ', sold' : p.price == null ? '' : ', ' + money(p.price);
 /* "sold": true in the JSON shows Sold in place of the price, and the quick view stops offering to buy. */
 const priceLabel = p => p.sold ? 'Sold' : money(p.price);
